@@ -1,0 +1,40 @@
+from fastapi import FastAPI, UploadFile, File
+from typing import List
+import uvicorn
+import time
+
+app = FastAPI(title="MontageX AI Processing Engine")
+
+@app.post("/api/clone-style")
+async def clone_editing_style(
+    user_clips: List[UploadFile] = File(...), 
+    reference_video: UploadFile = File(...)
+):
+    """
+    ãÓÊŞÈá ÇáãáİÇÊ ÇáÑÆíÓí:
+    1. íÓÊŞÈá áŞØÇÊ ÇáãÓÊÎÏã ÇáÎÇã.
+    2. íÓÊŞÈá ÇáİíÏíæ ÇáãÑÌÚí ÇáãÑÇÏ ÊŞáíÏå.
+    3. íŞæã ÈãÍÇßÇÉ ÇáÊÍáíá æãÚÇáÌÉ ÇáİíÏíæåÇÊ æÅÚØÇÁ ÇáäÊíÌÉ.
+    """
+    print(f"ÌÇÑí ÇÓÊŞÈÇá İíÏíæ ÇáãÑÌÚ: {reference_video.filename}")
+    print(f"ÚÏÏ áŞØÇÊ ÇáãÓÊÎÏã ÇáãÓÊáãÉ: {len(user_clips)}")
+    
+    # ãÍÇßÇÉ áÎØæÇÊ ÇáÜ AI ÇáİÑíã Êáæ ÇáÂÎÑ
+    # ÎØæÉ 1: ÊÍáíá ÑíÊã æÓÑÚÉ ÇááŞØÇÊ (Pacing Detection)
+    time.sleep(1) 
+    
+    # line-by-line simulation
+    # ÎØæÉ 2: ÚÒá æÊÍáíá Çáãáİ ÇáÕæÊí æãÒÇãäÉ ÇáãæÓíŞì (Audio Beat Matching)
+    time.sleep(1)
+    
+    # ÎØæÉ 3: ŞÕ áŞØÇÊ ÇáãÓÊÎÏã æãØÇÈŞÊåÇ Úáì ÑíÊã ÇáãÑÌÚ (Video Slicing)
+    time.sleep(1)
+
+    return {
+        "status": "success",
+        "message": "ÊãÊ ãÍÇßÇÉ ÃÓáæÈ ÇáãæäÊÇÌ ÈäÌÇÍ æÊØÈíŞåÇ Úáì ãŞÇØÚß",
+        "download_url": "https://www.w3schools.com/html/mov_bbb.mp4"
+    }
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="0.0.0.0", port=8000)
